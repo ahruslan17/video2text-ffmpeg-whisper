@@ -364,6 +364,43 @@ def main():
     with st.sidebar:
         st.header("Settings")
 
+        # Model selection
+        st.subheader("Model Selection")
+
+        selected_model_id = st.selectbox(
+            "Whisper Model",
+            options=list(WHISPER_MODELS.keys()),
+            format_func=lambda x: WHISPER_MODELS[x]["name"],
+            index=0,
+        )
+
+        model_info = WHISPER_MODELS[selected_model_id]
+
+        # Model information (always visible)
+        st.write(f"**{model_info['name']}**")
+        st.write(f"**Author:** {model_info['author']}")
+        st.markdown(f"**URL:** [{model_info['url']}]({model_info['url']})")
+        st.write(f"{model_info['description']}")
+        st.write(f"**Size:** {model_info['size']}")
+        st.write(f"**Language:** {model_info['language']}")
+        st.write(f"**Training:** {model_info['training']}")
+
+        st.markdown("---")
+
+        # Load model
+        if st.button("Load Model", type="primary", use_container_width=True):
+            st.session_state.load_model = True
+
+        if st.session_state.get("model_loaded", False):
+            st.success("Model loaded")
+            if st.button("Change Model", use_container_width=True):
+                st.session_state.model_loaded = False
+                st.session_state.asr_pipeline = None
+                st.cache_resource.clear()
+                st.rerun()
+
+        st.markdown("---")
+
         # Device information
         device_info = get_device_info()
 
@@ -404,43 +441,6 @@ def main():
             cache_size = get_cache_size()
             st.write(f"**Models Cache:** {cache_size:.2f} GB")
             st.write(f"**Cache Location:** `{MODELS_CACHE_DIR.name}/`")
-
-        st.markdown("---")
-
-        # Model selection
-        st.subheader("Model Selection")
-
-        selected_model_id = st.selectbox(
-            "Whisper Model",
-            options=list(WHISPER_MODELS.keys()),
-            format_func=lambda x: WHISPER_MODELS[x]["name"],
-            index=0,
-        )
-
-        model_info = WHISPER_MODELS[selected_model_id]
-
-        # Model information (always visible)
-        st.write(f"**{model_info['name']}**")
-        st.write(f"**Author:** {model_info['author']}")
-        st.markdown(f"**URL:** [{model_info['url']}]({model_info['url']})")
-        st.write(f"{model_info['description']}")
-        st.write(f"**Size:** {model_info['size']}")
-        st.write(f"**Language:** {model_info['language']}")
-        st.write(f"**Training:** {model_info['training']}")
-
-        st.markdown("---")
-
-        # Load model
-        if st.button("Load Model", type="primary", use_container_width=True):
-            st.session_state.load_model = True
-
-        if st.session_state.get("model_loaded", False):
-            st.success("Model loaded")
-            if st.button("Change Model", use_container_width=True):
-                st.session_state.model_loaded = False
-                st.session_state.asr_pipeline = None
-                st.cache_resource.clear()
-                st.rerun()
 
     # Global status (top of main area)
     st.markdown("---")
