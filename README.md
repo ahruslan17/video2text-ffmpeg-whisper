@@ -1,16 +1,17 @@
-## Whisper Transcription Web App / Веб‑приложение для транскрипции Whisper
+# Whisper Transcription Web App
 
-**Stack / Стек:** Python · Streamlit · PyTorch · Transformers · FFmpeg · Hugging Face  
-**Language / Язык:** [English](#english) | [Русский](#русский)
+<div align="center">
 
-English version first, Russian version below.  
-Сначала английская версия, ниже — русская.
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Transformers](https://img.shields.io/badge/Transformers-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/docs/transformers/index)
+[![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)](https://ffmpeg.org/)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFCC4D?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/)
 
----
+</div>
 
-## English
-
-### 1. Overview
+## 1. Overview
 
 This project is a **local web application** for transcribing audio and video files using Whisper models from Hugging Face:
 
@@ -35,16 +36,16 @@ This project is a **local web application** for transcribing audio and video fil
 
 ---
 
-### 2. Requirements
+## 2. Requirements
 
-#### 2.1 Software
+### 2.1 Software
 
 - **Python**: 3.9+ (3.10/3.11 recommended)
 - **Git** (optional, for version control / GitHub)
 - **FFmpeg** (required for audio/video processing)
 - (Optional) **NVIDIA GPU with CUDA** for acceleration
 
-#### 2.2 Python dependencies
+### 2.2 Python dependencies
 
 All dependencies are in `requirements.txt`, for example:
 
@@ -60,7 +61,7 @@ Install:
 pip install -r requirements.txt
 ```
 
-#### 2.3 FFmpeg installation
+### 2.3 FFmpeg installation
 
 **Windows**
 
@@ -89,7 +90,7 @@ brew install ffmpeg
 
 If FFmpeg is missing, the app will show an error and exit.
 
-#### 2.4 Optional: PyTorch with CUDA (GPU)
+### 2.4 Optional: PyTorch with CUDA (GPU)
 
 For NVIDIA GPU acceleration:
 
@@ -108,7 +109,7 @@ Device details (CPU, GPU, RAM, cache size) are shown in the left sidebar.
 
 ---
 
-### 3. Python Virtual Environment
+## 3. Python Virtual Environment
 
 Using a virtual environment is strongly recommended.
 
@@ -136,7 +137,7 @@ pip install -r requirements.txt
 
 ---
 
-### 4. Running the App
+## 4. Running the App
 
 From the project root, inside the virtualenv:
 
@@ -155,7 +156,7 @@ Open the local URL in your browser if it does not open automatically.
 
 ---
 
-### 5. How the App Works
+## 5. How the App Works
 
 High‑level sequence of operations (Mermaid diagram):
 
@@ -192,7 +193,7 @@ while the main area shows file list, per‑file progress and final transcripts.
 
 ---
 
-### 6. Using the Web UI
+## 6. Using the Web UI
 
 1. **Select model (sidebar)**
 
@@ -244,8 +245,8 @@ while the main area shows file list, per‑file progress and final transcripts.
 
 ---
 
-### 7. Troubleshooting
-#### 7.1 FFmpeg not found
+## 7. Troubleshooting
+### 7.1 FFmpeg not found
 
 Symptom:
 
@@ -255,7 +256,7 @@ Fix:
 
 - Install FFmpeg and add it to `PATH` (see section 2.3).
 
-#### 7.2 CUDA not detected
+### 7.2 CUDA not detected
 
 Symptom:
 
@@ -268,7 +269,7 @@ pip uninstall -y torch torchaudio torchvision
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
 ```
 
-#### 7.3 Out of GPU memory
+### 7.3 Out of GPU memory
 
 Tips:
 
@@ -277,264 +278,3 @@ Tips:
 - If OOM keeps happening, switch to CPU (slower but more RAM) or use a machine with more VRAM.
 
 ---
-
-## Русский
-
-### 1. Обзор
-
-Этот проект — **локальное веб‑приложение** для транскрипции аудио и видео
-с помощью моделей Whisper из Hugging Face:
-
-- **Русскоязычная модель**
-  - **ID**: `antony66/whisper-large-v3-russian`
-  - Дообучена на Common Voice 17.0 (русская часть, ~200k записей)
-  - WER: 6.39 против 9.84 у оригинальной Whisper v3  
-    (страница модели: [`https://huggingface.co/antony66/whisper-large-v3-russian`](https://huggingface.co/antony66/whisper-large-v3-russian))
-
-- **Мультиязычная модель**
-  - **ID**: `openai/whisper-large-v3`
-  - 99+ языков, 5M+ часов обучающих данных  
-    (страница модели: [`https://huggingface.co/openai/whisper-large-v3`](https://huggingface.co/openai/whisper-large-v3))
-
-**Возможности:**
-
-- Веб‑интерфейс в браузере (Streamlit)
-- Работа полностью локально (без OpenAI API)
-- Пакетная обработка нескольких файлов
-- Автоматическое извлечение и нормализация аудио
-- Автоопределение устройства (CUDA / MPS / CPU)
-- Локальный кэш моделей в папке проекта (`models_cache/`)
-
----
-
-### 2. Требования
-
-#### 2.1 ПО
-
-- Python 3.9+
-- Git (для работы с GitHub, если нужно)
-- FFmpeg (обязательно)
-- (Опционально) GPU NVIDIA с поддержкой CUDA
-
-#### 2.2 Python‑зависимости
-
-Все зависимости описаны в `requirements.txt`.
-
-Установка:
-
-```bash
-pip install -r requirements.txt
-```
-
-#### 2.3 Установка FFmpeg
-
-**Windows**
-
-1. Скачайте FFmpeg с `https://ffmpeg.org/download.html`.
-2. Распакуйте, например, в `C:\ffmpeg`.
-3. Добавьте `C:\ffmpeg\bin` в переменную окружения `PATH`.
-4. Перезапустите терминал.
-5. Проверьте:
-
-```bash
-ffmpeg -version
-```
-
-**Linux (Debian/Ubuntu)**
-
-```bash
-sudo apt update
-sudo apt install ffmpeg
-```
-
-**macOS (Homebrew)**
-
-```bash
-brew install ffmpeg
-```
-
-Если FFmpeg не найден, приложение при запуске покажет ошибку и завершится.
-
-#### 2.4 PyTorch с CUDA (опционально)
-
-Для ускорения на GPU:
-
-```bash
-pip uninstall -y torch torchaudio torchvision
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-```
-
-Приложение автоматически выберет `cuda` / `mps` / `cpu` в зависимости от
-доступных устройств.
-
----
-
-### 3. Виртуальное окружение Python
-
-**Windows (PowerShell)**:
-
-```bash
-cd C:\Users\ruslan\voice2text
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-**Linux/macOS**:
-
-```bash
-cd /path/to/voice2text
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-Далее:
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-### 4. Запуск приложения
-
-В корне проекта, из активированного виртуального окружения:
-
-```bash
-streamlit run app.py
-```
-
-В терминале появится:
-
-```text
-You can now view your Streamlit app in your browser.
-Local URL: http://localhost:8501
-```
-
-Откройте `http://localhost:8501` в браузере.
-
----
-
-### 5. Как устроено приложение
-
-Высокоуровневая последовательность действий (диаграмма Mermaid):
-
-```mermaid
-sequenceDiagram
-    participant U as Пользователь (браузер)
-    participant S as Streamlit-приложение (app.py)
-    participant C as Кэш моделей (models_cache/)
-    participant F as FFmpeg
-    participant W as Модель Whisper
-    participant FS as Файловая система
-
-    U->>S: Открывает приложение
-    U->>S: Выбирает модель
-    S->>C: Проверка/загрузка весов модели
-    C-->>S: Загрузка модели в память
-
-    U->>S: Загружает аудио/видео файлы
-
-    loop Для каждого файла
-        S->>F: Извлечение/конвертация аудио (16 kHz mono, нормализация)
-        F-->>S: Обработанный WAV
-        S->>W: Распознавание речи
-        W-->>S: Текст транскрипта
-        S->>FS: Сохранение транскрипта в .txt
-        S-->>U: Показ текста и кнопки скачивания
-    end
-
-    S-->>U: Показ сводной статистики (успешно/ошибка/всего)
-```
-
-#### 5.1 Кэш моделей
-
-Модели кэшируются в каталоге:
-
-- `models_cache/`
-
-В `app.py` устанавливаются:
-
-- `HF_HOME = models_cache`
-- `HF_HUB_CACHE = models_cache`
-- `TRANSFORMERS_CACHE = models_cache`
-
-Каждая модель занимает примерно 3 ГБ, две модели — около 6 ГБ.
-
-#### 5.2 Информация о системе
-
-В левой панели:
-
-- версия PyTorch
-- модель CPU, ядра/потоки
-- общий и доступный объём ОЗУ
-- устройство (CPU / CUDA / Apple Silicon)
-- объём VRAM (для CUDA)
-- размер и расположение кэша моделей
-
----
-
-### 6. Использование веб‑интерфейса
-
-1. **Выбор модели (сайдбар)**
-   - `Whisper Large V3 Russian` — для русской речи
-   - `Whisper Large V3 Multilingual` — для мультиязычного аудио
-
-2. **Загрузка модели**
-   - Нажмите **Load Model**.
-   - Первая загрузка может занять 5–10 минут.
-   - Модели сохраняются в `models_cache/`.
-   - В блоке **Status**:
-     - `Selected model: ...`
-     - `Loaded model: ...` (или `None`)
-
-3. **Загрузка файлов**
-   - В секции **File Upload** выберите один или несколько файлов.
-   - Поддерживаемые форматы:
-     - Аудио: `mp3`, `wav`, `m4a`, `flac`, `ogg`, `wma`, `aac`
-     - Видео: `mp4`, `avi`, `mov`, `mkv`, `webm`, `flv`, `wmv`, `m4v`
-
-4. **Запуск транскрипции**
-   - Нажмите **Start Transcription**.
-   - Для каждого файла:
-     - Из видео извлекается аудио (FFmpeg).
-     - Аудио конвертируется в WAV 16 kHz, mono.
-     - Нормализуется уровень громкости.
-     - Модель Whisper распознаёт речь.
-
-5. **Результаты**
-   - Для каждого файла:
-     - Отображается текст транскрипта.
-     - Кнопка **Download Transcript** скачивает `.txt` с:
-       - именем файла
-       - датой
-       - названием модели
-       - языком
-       - полным текстом
-   - Внизу:
-     - **Summary Statistics** — успешные / с ошибками / всего
-     - **Download All Transcripts** — все транскрипты в одном файле.
-
----
-
-### 7. Частые проблемы
-
-#### 7.1 FFmpeg не найден
-
-Решение:
-
-- Установите FFmpeg и добавьте его в `PATH` (см. раздел 2.3).
-
-#### 7.2 CUDA не определяется
-
-Решение:
-
-```bash
-pip uninstall -y torch torchaudio torchvision
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-```
-
-#### 7.3 Не хватает памяти GPU
-
-- Закройте программы, использующие видеокарту.
-- Обрабатывайте по одному файлу.
-- При необходимости выполняйте распознавание на CPU.
